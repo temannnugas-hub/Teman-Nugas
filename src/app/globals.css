@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #0b0c0e;
+  --bg-charcoal: #111317;
+  --tn-blue: #5ca6e6;
+  --tn-lilac: #c984ce;
+  --tn-mint: #4ac9ac;
+  --tn-cream: #e8e2a6;
+}
+
+html {
+  background-color: #0b0c0e;
+  color: #f4f4f6;
+  scroll-behavior: auto; /* Controlled by Lenis */
+}
+
+body {
+  background-color: #0b0c0e;
+  color: #f4f4f6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle film grain & atmospheric noise overlay */
+.bg-cinematic-noise {
+  background-image: radial-gradient(
+      circle at 20% 15%,
+      rgba(92, 166, 230, 0.09),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 25%,
+      rgba(201, 132, 206, 0.08),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 50% 85%,
+      rgba(74, 201, 172, 0.07),
+      transparent 45%
+    );
+}
+
+/* Subtle horizontal & vertical hairline grid */
+.bg-obsidian-grid {
+  background-size: 64px 64px;
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+}
+
+/* Reference-inspired editorial hairline CTA button */
+.btn-editorial {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 17, 22, 0.72);
+  padding: 0.75rem 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #f4f4f6;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  backdrop-filter: blur(8px);
+}
+
+.btn-editorial:hover {
+  border-color: rgba(232, 226, 166, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 28px -6px rgba(92, 166, 230, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-editorial-accent {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1px solid rgba(74, 201, 172, 0.55);
+  background: linear-gradient(
+    135deg,
+    rgba(92, 166, 230, 0.16),
+    rgba(201, 132, 206, 0.14),
+    rgba(74, 201, 172, 0.16)
+  );
+  padding: 0.75rem 1.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  backdrop-filter: blur(10px);
+}
+
+.btn-editorial-accent:hover {
+  border-color: #e8e2a6;
+  box-shadow: 0 0 32px -6px rgba(74, 201, 172, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0c0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272b35;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4ac9ac;
+}
+
+/* Hide horizontal scrollbar for portfolio track */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
