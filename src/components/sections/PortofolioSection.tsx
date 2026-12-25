@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,19 +15,96 @@ import {
 } from "lucide-react";
 import { PORTFOLIO_ITEMS } from "@/data/site-data";
 import { PortfolioItem, ServiceCategorySlug } from "@/types";
+import { Tilt3DCard } from "@/components/ui/Interactive3D";
 import { getConsultWhatsAppUrl } from "@/lib/whatsapp";
+
+gsap.registerPlugin(ScrollTrigger);
 
 type FilterValue = "all" | ServiceCategorySlug;
 
 export function PortofolioSection() {
   const [filter, setFilter] = useState<FilterValue>("all");
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
 
   const filteredItems = useMemo(() => {
     if (filter === "all") return PORTFOLIO_ITEMS;
     return PORTFOLIO_ITEMS.filter((item) => item.category === filter);
   }, [filter]);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from(".portfolio-reveal", {
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+          y: 22,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+        });
+      }, sectionRef);
+      return () => ctx.revert();
+    });
+    return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
+    if (!trackRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards = trackRef.current.querySelectorAll(".portfolio-card-item");
+    if (!cards.length) return;
+
+    gsap.fromTo(
+      cards,
+      { opacity: 0.35, y: 14 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.42,
+        stagger: 0.05,
+        ease: "power2.out",
+        clearProps: "transform",
+      }
+    );
+  }, [filter]);
+
+  useEffect(() => {
+    if (!selectedItem) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedItem(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    if (
+      modalRef.current &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      gsap.fromTo(
+        modalRef.current,
+        { opacity: 0, y: 14, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.28,
+          ease: "power3.out",
+          clearProps: "transform",
+        }
+      );
+    }
+
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedItem]);
 
   const scrollTrack = (direction: "prev" | "next") => {
     if (!trackRef.current) return;
@@ -35,12 +114,13 @@ export function PortofolioSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="portofolio"
       className="relative py-24 sm:py-28 bg-obsidian-950 border-t border-white/10 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+        <div className="portfolio-reveal flex flex-wrap items-center justify-between gap-4 mb-10">
           <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-tn-mint">
             05 / PORTOFOLIO PILIHAN
           </p>
@@ -75,7 +155,7 @@ export function PortofolioSection() {
 
         {/* Reference-inspired Split Layout: Left Intro + Arrows, Right Horizontal Cards ("Locaciones Jugables" style) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-4 space-y-5">
+          <div className="portfolio-reveal lg:col-span-4 space-y-5">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
               Karya &amp; Project Terkurasi
             </h2>
@@ -120,56 +200,62 @@ export function PortofolioSection() {
                   <article
                     key={item.id}
                     onClick={() => setSelectedItem(item)}
-                    className="group relative min-w-[280px] sm:min-w-[310px] max-w-[310px] snap-start cursor-pointer border border-white/10 bg-obsidian-900 overflow-hidden hover:border-white/30 transition-all"
+                    className="portfolio-card-item min-w-[280px] sm:min-w-[310px] max-w-[310px] snap-start cursor-pointer"
                   >
-                    {/* Atmospheric Visual Header */}
-                    <div
-                      className="relative h-48 p-5 flex flex-col justify-between overflow-hidden"
-                      style={{
-                        background: `radial-gradient(circle at 80% 20%, ${item.accentHex}33, #0b0c0e 78%)`,
-                      }}
+                    <Tilt3DCard
+                      glowColor={`${item.accentHex}2a`}
+                      maxTilt={6}
+                      className="group border border-white/10 bg-obsidian-900 overflow-hidden hover:border-white/30 transition-colors"
                     >
-                      <div className="flex items-center justify-between">
-                        <span
-                          className="text-[10px] font-semibold uppercase tracking-[0.18em] px-2.5 py-1 border bg-black/50"
-                          style={{
-                            borderColor: `${item.accentHex}55`,
-                            color: item.accentHex,
-                          }}
-                        >
-                          {item.categoryLabel}
-                        </span>
-                        <Icon
-                          className="h-5 w-5 opacity-80"
-                          style={{ color: item.accentHex }}
-                        />
+                      {/* Atmospheric Visual Header */}
+                      <div
+                        className="relative h-48 p-5 flex flex-col justify-between overflow-hidden"
+                        style={{
+                          background: `radial-gradient(circle at 80% 20%, ${item.accentHex}33, #0b0c0e 78%)`,
+                        }}
+                      >
+                        <div className="flex items-center justify-between tn-depth-layer">
+                          <span
+                            className="text-[10px] font-semibold uppercase tracking-[0.18em] px-2.5 py-1 border bg-black/50"
+                            style={{
+                              borderColor: `${item.accentHex}55`,
+                              color: item.accentHex,
+                            }}
+                          >
+                            {item.categoryLabel}
+                          </span>
+                          <Icon
+                            className="h-5 w-5 opacity-80 transition-transform duration-300 group-hover:scale-110"
+                            style={{ color: item.accentHex }}
+                          />
+                        </div>
+
+                        <div className="tn-depth-layer">
+                          <p className="text-[10px] uppercase tracking-widest text-zinc-400">
+                            {item.clientType} • {item.year}
+                          </p>
+                          <p className="mt-1 text-xs font-semibold text-tn-cream">
+                            {item.metrics}
+                          </p>
+                        </div>
                       </div>
 
-                      <div>
-                        <p className="text-[10px] uppercase tracking-widest text-zinc-400">
-                          {item.clientType} • {item.year}
+                      {/* Card Body */}
+                      <div className="p-5 space-y-3 border-t border-white/10">
+                        <h3 className="font-serif text-xl font-semibold text-white group-hover:text-tn-cream transition-colors line-clamp-2">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
+                          {item.summary}
                         </p>
-                        <p className="mt-1 text-xs font-semibold text-tn-cream">
-                          {item.metrics}
-                        </p>
+                        <div className="pt-2 flex items-center justify-between text-[11px] text-zinc-300">
+                          <span>Durasi: {item.duration}</span>
+                          <span className="inline-flex items-center gap-1 text-tn-blue group-hover:translate-x-0.5 transition-transform">
+                            Detail <ExternalLink className="h-3 w-3" />
+                          </span>
+                        </div>
                       </div>
-                    </div>
-
-                    {/* Card Body */}
-                    <div className="p-5 space-y-3 border-t border-white/10">
-                      <h3 className="font-serif text-xl font-semibold text-white group-hover:text-tn-cream transition-colors line-clamp-2">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
-                        {item.summary}
-                      </p>
-                      <div className="pt-2 flex items-center justify-between text-[11px] text-zinc-300">
-                        <span>Durasi: {item.duration}</span>
-                        <span className="inline-flex items-center gap-1 text-tn-blue group-hover:translate-x-0.5 transition-transform">
-                          Detail <ExternalLink className="h-3 w-3" />
-                        </span>
-                      </div>
-                    </div>
+                    </Tilt3DCard>
                   </article>
                 );
               })}
@@ -185,6 +271,7 @@ export function PortofolioSection() {
           onClick={() => setSelectedItem(null)}
         >
           <div
+            ref={modalRef}
             className="relative w-full max-w-xl border border-white/20 bg-obsidian-900 p-6 sm:p-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >

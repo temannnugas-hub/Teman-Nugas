@@ -72,6 +72,7 @@ export function FaqContactSection() {
                     <button
                       type="button"
                       onClick={() => setOpenId(isOpen ? "" : faq.id)}
+                      aria-expanded={isOpen}
                       className="w-full flex items-center justify-between gap-4 p-5 text-left"
                     >
                       <div className="space-y-1">
@@ -88,11 +89,19 @@ export function FaqContactSection() {
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="px-5 pb-5 text-sm text-zinc-300 leading-relaxed border-t border-white/5 pt-3">
-                        {faq.answer}
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-5 pb-5 text-sm text-zinc-300 leading-relaxed border-t border-white/5 pt-3">
+                          {faq.answer}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}

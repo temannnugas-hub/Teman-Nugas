@@ -7,7 +7,6 @@ import { PortofolioSection } from "@/components/sections/PortofolioSection";
 import { TestimoniSection } from "@/components/sections/TestimoniSection";
 import { CategoryPreviewSection } from "@/components/sections/CategoryPreviewSection";
 import { PricingSection } from "@/components/sections/PricingSection";
-import { DashboardPreviewSection } from "@/components/sections/DashboardPreviewSection";
 import { FaqContactSection } from "@/components/sections/FaqContactSection";
 
 export default function HomePage() {
@@ -36,9 +35,6 @@ export default function HomePage() {
 
       {/* 9. Daftar Layanan & Harga */}
       <PricingSection />
-
-      {/* 10. Customer Dashboard Preview */}
-      <DashboardPreviewSection />
 
       {/* 7. FAQ & Contact (Direct WhatsApp Order & Payment) */}
       <FaqContactSection />

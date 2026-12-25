@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { AmbientMusicProvider } from "@/components/providers/AmbientMusicProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
@@ -54,10 +55,12 @@ export default function RootLayout({
     >
       <body className="font-sans bg-obsidian-900 text-zinc-100 antialiased selection:bg-tn-mint/30 selection:text-white">
         <SmoothScrollProvider>
-          <Navbar />
-          <main className="min-h-screen">{children}</main>
-          <Footer />
-          <WhatsAppFloat />
+          <AmbientMusicProvider>
+            <Navbar />
+            <main className="min-h-screen">{children}</main>
+            <Footer />
+            <WhatsAppFloat />
+          </AmbientMusicProvider>
         </SmoothScrollProvider>
       </body>
     </html>

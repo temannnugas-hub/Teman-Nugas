@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowRight,
   CheckCircle2,
@@ -12,10 +14,15 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { DEMO_ORDERS } from "@/data/site-data";
+import { Tilt3DCard } from "@/components/ui/Interactive3D";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function DashboardPreviewSection() {
   const [orderCode, setOrderCode] = useState("TN-2026-084");
   const router = useRouter();
+  const sectionRef = useRef<HTMLElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   const handleLookup = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,12 +36,43 @@ export function DashboardPreviewSection() {
 
   const sampleOrder = DEMO_ORDERS[0];
 
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        if (progressBarRef.current) {
+          gsap.fromTo(
+            progressBarRef.current,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              duration: 1.1,
+              ease: "power3.out",
+              transformOrigin: "left center",
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "top 75%",
+                once: true,
+              },
+            }
+          );
+        }
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="dashboard-preview"
       className="relative py-24 bg-obsidian-950 border-t border-white/10 overflow-hidden"
     >
-      <div className="pointer-events-none absolute -right-24 top-1/3 h-80 w-80 rounded-full bg-tn-mint/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-24 top-1/3 h-64 sm:h-80 w-64 sm:w-80 rounded-full bg-tn-mint/10 blur-[80px] sm:blur-[130px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -93,8 +131,12 @@ export function DashboardPreviewSection() {
 
           {/* Right: Interactive Mockup Preview Card */}
           <div className="lg:col-span-7">
-            <div className="border border-white/15 bg-obsidian-900/95 p-6 sm:p-8 shadow-tn-glow-mint">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-white/10">
+            <Tilt3DCard
+              glowColor="rgba(74, 201, 172, 0.22)"
+              maxTilt={4.5}
+              className="border border-white/15 bg-obsidian-900/95 p-6 sm:p-8 shadow-tn-glow-mint"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-white/10 tn-depth-layer">
                 <div className="flex items-center gap-3">
                   <LayoutDashboard className="h-5 w-5 text-tn-blue" />
                   <div>
@@ -106,13 +148,14 @@ export function DashboardPreviewSection() {
                     </p>
                   </div>
                 </div>
-                <span className="border border-tn-blue/45 bg-tn-blue/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-tn-blue">
+                <span className="inline-flex items-center gap-2 border border-tn-blue/45 bg-tn-blue/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-tn-blue">
+                  <span className="h-1.5 w-1.5 rounded-full bg-tn-mint animate-pulse" />
                   Sedang Dikerjakan • {sampleOrder.progress}%
                 </span>
               </div>
 
               {/* Progress Bar */}
-              <div className="mb-6">
+              <div className="mb-6 tn-depth-layer">
                 <div className="flex justify-between text-xs mb-2">
                   <span className="text-zinc-400">Progres Pengerjaan</span>
                   <span className="font-semibold text-tn-mint">
@@ -121,7 +164,8 @@ export function DashboardPreviewSection() {
                 </div>
                 <div className="h-2 w-full bg-obsidian-950 border border-white/10 overflow-hidden">
                   <div
-                    className="h-full bg-tn-gradient transition-all duration-700"
+                    ref={progressBarRef}
+                    className="h-full bg-tn-gradient will-change-transform"
                     style={{ width: `${sampleOrder.progress}%` }}
                   />
                 </div>
@@ -186,7 +230,7 @@ export function DashboardPreviewSection() {
                   <ArrowRight className="h-4 w-4 text-tn-mint" />
                 </Link>
               </div>
-            </div>
+            </Tilt3DCard>
           </div>
         </div>
       </div>

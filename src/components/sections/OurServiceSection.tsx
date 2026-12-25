@@ -13,6 +13,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { SERVICE_CATEGORIES } from "@/data/site-data";
+import { Tilt3DCard } from "@/components/ui/Interactive3D";
 import { getConsultWhatsAppUrl } from "@/lib/whatsapp";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -25,35 +26,57 @@ export function OurServiceSection() {
   const activeCategory = SERVICE_CATEGORIES[activeIndex];
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".our-service-header", {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 78%",
-        },
-        y: 26,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-      });
-    }, sectionRef);
-    return () => ctx.revert();
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from(".our-service-header", {
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          clearProps: "transform",
+        });
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   useEffect(() => {
     if (!stageRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     gsap.fromTo(
       stageRef.current,
-      { opacity: 0.25, y: 14 },
-      { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }
+      { opacity: 0.35, y: 12, rotationX: 3, transformPerspective: 1100 },
+      {
+        opacity: 1,
+        y: 0,
+        rotationX: 0,
+        duration: 0.45,
+        ease: "power2.out",
+        clearProps: "transform",
+      }
     );
   }, [activeIndex]);
 
   const renderCategoryVisual = (id: string, hex: string) => {
     if (id === "coding") {
       return (
-        <div className="relative w-full max-w-sm mx-auto border border-white/15 bg-obsidian-950/90 p-5 shadow-tn-glow-blue">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+        <Tilt3DCard
+          glowColor={`${hex}30`}
+          maxTilt={7}
+          className="w-full max-w-sm mx-auto border border-white/15 bg-obsidian-950/90 p-5 shadow-tn-glow-blue"
+        >
+          <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10 tn-depth-layer">
             <div className="flex gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-tn-lilac" />
               <span className="h-2.5 w-2.5 rounded-full bg-tn-cream" />
@@ -63,7 +86,7 @@ export function OurServiceSection() {
               teman-nugas.tsx
             </span>
           </div>
-          <pre className="text-[11px] sm:text-xs font-mono leading-relaxed text-zinc-300 overflow-hidden">
+          <pre className="text-[11px] sm:text-xs font-mono leading-relaxed text-zinc-300 overflow-hidden tn-depth-layer">
             <code>
               <span className="text-tn-lilac">export async function</span>{" "}
               <span className="text-tn-blue">buildProject</span>() {"{\n"}
@@ -81,7 +104,7 @@ export function OurServiceSection() {
               {"\n}"}
             </code>
           </pre>
-          <div className="mt-5 grid grid-cols-3 gap-2 text-center">
+          <div className="mt-5 grid grid-cols-3 gap-2 text-center tn-depth-layer-lg">
             {["Next.js", "Supabase", "Vercel"].map((t) => (
               <div
                 key={t}
@@ -91,27 +114,31 @@ export function OurServiceSection() {
               </div>
             ))}
           </div>
-        </div>
+        </Tilt3DCard>
       );
     }
 
     if (id === "editing") {
       return (
-        <div className="relative w-full max-w-sm mx-auto border border-white/15 bg-obsidian-950/90 p-5 shadow-tn-glow-lilac">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+        <Tilt3DCard
+          glowColor={`${hex}30`}
+          maxTilt={7}
+          className="w-full max-w-sm mx-auto border border-white/15 bg-obsidian-950/90 p-5 shadow-tn-glow-lilac"
+        >
+          <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10 tn-depth-layer">
             <span className="text-[10px] uppercase tracking-[0.2em] text-tn-lilac">
               Timeline • 4K 60FPS
             </span>
             <span className="text-[10px] font-mono text-tn-cream">00:01:24:12</span>
           </div>
           {/* Video Track Mockup */}
-          <div className="aspect-video border border-white/10 bg-gradient-to-br from-tn-lilac/25 via-obsidian-850 to-tn-blue/20 flex items-center justify-center relative overflow-hidden mb-4">
+          <div className="aspect-video border border-white/10 bg-gradient-to-br from-tn-lilac/25 via-obsidian-850 to-tn-blue/20 flex items-center justify-center relative overflow-hidden mb-4 tn-depth-layer-lg">
             <Film className="h-10 w-10 text-tn-lilac" />
             <span className="absolute bottom-2 left-2 bg-black/70 px-2 py-0.5 text-[9px] uppercase tracking-widest text-tn-cream">
               LUT: TN DARK CINEMA
             </span>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2 tn-depth-layer">
             <div className="flex items-center gap-2">
               <span className="w-8 text-[9px] font-mono text-zinc-500">V1</span>
               <div className="h-4 flex-1 bg-tn-lilac/35 border border-tn-lilac/60" />
@@ -122,13 +149,17 @@ export function OurServiceSection() {
               <div className="h-4 flex-1 bg-tn-mint/30 border border-tn-mint/60" />
             </div>
           </div>
-        </div>
+        </Tilt3DCard>
       );
     }
 
     return (
-      <div className="relative w-full max-w-sm mx-auto border border-white/15 bg-obsidian-950/90 p-5 shadow-tn-glow-mint">
-        <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+      <Tilt3DCard
+        glowColor={`${hex}30`}
+        maxTilt={7}
+        className="w-full max-w-sm mx-auto border border-white/15 bg-obsidian-950/90 p-5 shadow-tn-glow-mint"
+      >
+        <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10 tn-depth-layer">
           <span className="text-[10px] uppercase tracking-[0.2em] text-tn-mint">
             Academic Verification
           </span>
@@ -136,7 +167,7 @@ export function OurServiceSection() {
             Similarity 9%
           </span>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-3 tn-depth-layer-lg">
           <div className="border border-white/10 bg-white/[0.02] p-3">
             <p className="text-[10px] uppercase tracking-wider text-zinc-400">
               Struktur &amp; Sitasi
@@ -169,7 +200,7 @@ export function OurServiceSection() {
             />
           </div>
         </div>
-      </div>
+      </Tilt3DCard>
     );
   };
 
@@ -181,7 +212,7 @@ export function OurServiceSection() {
     >
       {/* Dynamic subtle ambient glow matching active service */}
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[620px] rounded-full blur-[150px] opacity-20 transition-colors duration-700"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[320px] sm:h-[420px] w-[420px] sm:w-[620px] rounded-full blur-[90px] sm:blur-[150px] opacity-20 transition-colors duration-700"
         style={{ backgroundColor: activeCategory.accentHex }}
       />
 

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, Menu, MessageCircle, X } from "lucide-react";
 import { TemanNugasLogo } from "@/components/brand/TemanNugasLogo";
+import { ScrollProgressLine } from "@/components/ui/Interactive3D";
+import { SoundToggle } from "@/components/ui/SoundToggle";
 import { getConsultWhatsAppUrl } from "@/lib/whatsapp";
 
 const NAV_LINKS = [
@@ -40,6 +42,9 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 flex items-center justify-between gap-4">
+        {/* Top Scroll Progress Hairline */}
+        <ScrollProgressLine />
+
         {/* Left: Brand Logo */}
         <Link
           href="/"
@@ -55,15 +60,20 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-300 hover:text-tn-cream transition-colors"
+              className="group relative py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-300 hover:text-tn-cream transition-colors"
             >
               {item.label}
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-tn-gradient transition-transform duration-300 group-hover:scale-x-100"
+              />
             </Link>
           ))}
         </nav>
 
-        {/* Right: Dashboard & WhatsApp CTA */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* Right: Sound Toggle, Dashboard & WhatsApp CTA */}
+        <div className="hidden md:flex items-center gap-2.5">
+          <SoundToggle />
           <Link
             href="/dashboard"
             className={`inline-flex items-center gap-2 border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] transition-all ${
@@ -86,15 +96,18 @@ export function Navbar() {
           </a>
         </div>
 
-        {/* Mobile Menu Trigger */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex items-center justify-center border border-white/15 p-2 text-zinc-200 hover:border-white/40"
-          aria-label="Toggle Menu"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile Actions: Sound Toggle & Menu Trigger */}
+        <div className="lg:hidden flex items-center gap-2">
+          <SoundToggle compact className="md:hidden px-2.5 py-2" />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center border border-white/15 p-2 text-zinc-200 hover:border-white/40"
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

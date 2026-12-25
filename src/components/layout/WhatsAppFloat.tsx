@@ -11,7 +11,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Konsultasi Langsung via WhatsApp"
-      className="fixed bottom-6 right-6 z-40 group flex items-center gap-3 border border-tn-mint/50 bg-obsidian-850/90 backdrop-blur-md px-4 py-3 shadow-[0_0_30px_rgba(74,201,172,0.28)] hover:border-tn-cream transition-all duration-300"
+      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 group flex items-center gap-3 border border-tn-mint/50 bg-obsidian-850/90 backdrop-blur-md px-4 py-3 shadow-[0_0_30px_rgba(74,201,172,0.28)] hover:border-tn-cream hover:-translate-y-0.5 active:scale-95 transition-all duration-300"
     >
       <span className="relative flex h-3 w-3">
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-tn-mint opacity-75" />

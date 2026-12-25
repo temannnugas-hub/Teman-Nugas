@@ -12,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { FEATURE_ITEMS } from "@/data/site-data";
+import { Tilt3DCard } from "@/components/ui/Interactive3D";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,21 +29,29 @@ export function FiturServiceSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".feature-card", {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 78%",
-        },
-        y: 30,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: "power2.out",
-      });
-    }, sectionRef);
+    const mm = gsap.matchMedia();
 
-    return () => ctx.revert();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from(".feature-card", {
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+          y: 26,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.07,
+          ease: "power2.out",
+          clearProps: "transform",
+        });
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -71,37 +80,40 @@ export function FiturServiceSection() {
           {FEATURE_ITEMS.map((item) => {
             const Icon = ICON_MAP[item.iconName] || Zap;
             return (
-              <div
-                key={item.id}
-                className="feature-card group relative border border-white/10 bg-obsidian-900/80 p-7 hover:border-white/25 transition-all duration-300"
-              >
-                <div
-                  className="absolute top-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-500"
-                  style={{ backgroundColor: item.accentHex }}
-                />
-
-                <div className="flex items-center justify-between mb-6">
+              <div key={item.id} className="feature-card flex">
+                <Tilt3DCard
+                  glowColor={`${item.accentHex}24`}
+                  maxTilt={5}
+                  className="group relative flex-1 border border-white/10 bg-obsidian-900/80 p-7 hover:border-white/25 transition-colors duration-300"
+                >
                   <div
-                    className="p-3 border"
-                    style={{
-                      borderColor: `${item.accentHex}44`,
-                      backgroundColor: `${item.accentHex}12`,
-                      color: item.accentHex,
-                    }}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
-                    {item.badge}
-                  </span>
-                </div>
+                    className="absolute top-0 left-0 h-[2px] w-0 group-hover:w-full transition-all duration-500"
+                    style={{ backgroundColor: item.accentHex }}
+                  />
 
-                <h3 className="text-lg font-semibold text-white mb-2.5">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-zinc-400 leading-relaxed">
-                  {item.description}
-                </p>
+                  <div className="flex items-center justify-between mb-6 tn-depth-layer">
+                    <div
+                      className="p-3 border transition-transform duration-300 group-hover:scale-105"
+                      style={{
+                        borderColor: `${item.accentHex}44`,
+                        backgroundColor: `${item.accentHex}12`,
+                        color: item.accentHex,
+                      }}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                      {item.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-semibold text-white mb-2.5 tn-depth-layer">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-zinc-400 leading-relaxed">
+                    {item.description}
+                  </p>
+                </Tilt3DCard>
               </div>
             );
           })}

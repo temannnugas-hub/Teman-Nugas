@@ -13,32 +13,40 @@ import {
   Sparkles,
 } from "lucide-react";
 import { TemanNugasLogo } from "@/components/brand/TemanNugasLogo";
+import { Hero3DStage } from "@/components/ui/Interactive3D";
 import { getConsultWhatsAppUrl } from "@/lib/whatsapp";
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-stagger", {
-        y: 28,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.1,
-        ease: "power3.out",
-      });
+    const mm = gsap.matchMedia();
 
-      gsap.to(".hero-orb", {
-        y: -18,
-        duration: 4.5,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        stagger: 0.8,
-      });
-    }, heroRef);
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        gsap.from(".hero-stagger", {
+          y: 22,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+        });
 
-    return () => ctx.revert();
+        gsap.to(".hero-orb", {
+          y: -14,
+          duration: 4.8,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          stagger: 0.9,
+        });
+      }, heroRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -47,19 +55,21 @@ export function HeroSection() {
       id="hero"
       className="relative min-h-screen flex flex-col justify-between pt-28 pb-12 overflow-hidden bg-obsidian-950 bg-obsidian-grid"
     >
-      {/* Atmospheric Mist & Logo-Matched Color Glows */}
+      {/* Atmospheric Mist & Logo-Matched Color Glows (lighter blur on mobile for 60fps) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="hero-orb absolute -top-24 left-1/2 -translate-x-1/2 h-[460px] w-[780px] rounded-full bg-tn-blue/15 blur-[130px]" />
-        <div className="hero-orb absolute top-1/3 -left-24 h-[340px] w-[340px] rounded-full bg-tn-lilac/12 blur-[120px]" />
-        <div className="hero-orb absolute bottom-10 -right-20 h-[360px] w-[360px] rounded-full bg-tn-mint/12 blur-[120px]" />
+        <div className="hero-orb absolute -top-24 left-1/2 -translate-x-1/2 h-[380px] sm:h-[460px] w-[520px] sm:w-[780px] rounded-full bg-tn-blue/15 blur-[80px] sm:blur-[130px] will-change-transform" />
+        <div className="hero-orb absolute top-1/3 -left-24 h-[260px] sm:h-[340px] w-[260px] sm:w-[340px] rounded-full bg-tn-lilac/12 blur-[75px] sm:blur-[120px] will-change-transform" />
+        <div className="hero-orb absolute bottom-10 -right-20 h-[280px] sm:h-[360px] w-[280px] sm:w-[360px] rounded-full bg-tn-mint/12 blur-[75px] sm:blur-[120px] will-change-transform" />
         {/* Subtle vertical vignette like the reference hero */}
         <div className="absolute inset-0 bg-gradient-to-b from-obsidian-950/60 via-transparent to-obsidian-900" />
       </div>
 
       {/* Center Hero Focal Stack (mirrors reference centered title & CTA) */}
       <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8 my-auto flex flex-col items-center text-center">
-        <div className="hero-stagger mb-6">
-          <TemanNugasLogo size="hero" showText={false} />
+        <div className="hero-stagger mb-4">
+          <Hero3DStage containerRef={heroRef}>
+            <TemanNugasLogo size="hero" showText={false} />
+          </Hero3DStage>
         </div>
 
         <div className="hero-stagger inline-flex items-center gap-2 border border-white/15 bg-white/[0.03] px-4 py-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.28em] text-tn-cream mb-5">
