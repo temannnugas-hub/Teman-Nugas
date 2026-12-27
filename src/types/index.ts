@@ -67,6 +67,9 @@ export interface PortfolioItem {
   accentHex: string;
   visualPattern: "code" | "media" | "academic";
   metrics: string;
+  image?: string;
+  imageAlt?: string;
+  featured?: boolean;
 }
 
 export interface TestimonialItem {

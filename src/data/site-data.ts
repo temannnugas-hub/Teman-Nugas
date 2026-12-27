@@ -326,6 +326,35 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
+    id: "pf-psak16",
+    title: "Proposal Skripsi S1 Akuntansi — Analisis PSAK No. 16",
+    category: "academic-document-service",
+    categoryLabel: "Academic Document",
+    clientType: "Mahasiswa S1 Akuntansi • UIN Suska Riau",
+    year: "2025",
+    summary:
+      "Penyusunan proposal penelitian kualitatif deskriptif mengenai analisis penerapan PSAK No. 16 tentang aset tetap dalam penyusunan laporan keuangan pada PT. Kamang Jaya Express Pekanbaru, lengkap dengan perspektif Islam (Q.S. Al-Baqarah: 195), 5 kajian terdahulu, dan bagan kerangka konseptual.",
+    deliverables: [
+      "Naskah Proposal BAB I–III (41 Halaman Isi)",
+      "Bagan Kerangka Konseptual & Kisi Wawancara",
+      "Daftar Pustaka 19 Referensi Terstruktur",
+    ],
+    stackOrTools: [
+      "MS Word",
+      "PSAK No. 16",
+      "Mendeley / Zotero",
+      "Kualitatif Deskriptif",
+    ],
+    duration: "3 Hari",
+    accentHex: "#4AC9AC",
+    visualPattern: "academic",
+    metrics: "Bab I–III • Siap Seminar Proposal",
+    image: "/images/portfolio/proposal-psak16-highlight.jpg",
+    imageAlt:
+      "Highlight foto proposal skripsi analisis penerapan PSAK No. 16 tentang aset tetap dalam penyusunan laporan keuangan pada PT. Kamang Jaya Express Pekanbaru",
+    featured: true,
+  },
+  {
     id: "pf-1",
     title: "Klinik Aura — Web Booking & Admin",
     category: "coding-programming-website",

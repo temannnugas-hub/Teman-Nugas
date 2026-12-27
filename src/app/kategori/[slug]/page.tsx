@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -28,8 +29,13 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const category = SERVICE_CATEGORIES.find((c) => c.slug === params.slug);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const category = SERVICE_CATEGORIES.find((c) => c.slug === slug);
   if (!category) {
     return { title: "Kategori Tidak Ditemukan — TEMANNUGAS" };
   }
@@ -39,12 +45,13 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   };
 }
 
-export default function CategoryDetailPage({
+export default async function CategoryDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const category = SERVICE_CATEGORIES.find((c) => c.slug === params.slug);
+  const { slug } = await params;
+  const category = SERVICE_CATEGORIES.find((c) => c.slug === slug);
 
   if (!category) {
     notFound();
@@ -307,8 +314,19 @@ export default function CategoryDetailPage({
             {relatedPortfolio.map((item) => (
               <div
                 key={item.id}
-                className="border border-white/10 bg-obsidian-900 p-5 space-y-2"
+                className="border border-white/10 bg-obsidian-900 p-5 space-y-2.5"
               >
+                {item.image && (
+                  <div className="relative h-44 w-full overflow-hidden border border-white/10 bg-obsidian-950">
+                    <Image
+                      src={item.image}
+                      alt={item.imageAlt || item.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 560px"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                )}
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-zinc-400">
                     {item.clientType} • {item.duration}
