@@ -70,6 +70,7 @@ export interface PortfolioItem {
   image?: string;
   imageAlt?: string;
   featured?: boolean;
+  liveUrl?: string;
 }
 
 export interface TestimonialItem {

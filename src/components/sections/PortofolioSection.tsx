@@ -11,6 +11,7 @@ import {
   ExternalLink,
   FileText,
   Film,
+  Globe,
   MessageCircle,
   Sparkles,
   X,
@@ -82,6 +83,9 @@ export function PortofolioSection() {
   useEffect(() => {
     if (!selectedItem) return;
 
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelectedItem(null);
     };
@@ -105,7 +109,10 @@ export function PortofolioSection() {
       );
     }
 
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [selectedItem]);
 
   const scrollTrack = (direction: "prev" | "next") => {
@@ -203,19 +210,26 @@ export function PortofolioSection() {
                     key={item.id}
                     className="portfolio-card-item min-w-[280px] sm:min-w-[310px] max-w-[310px] shrink-0 snap-start"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setSelectedItem(item)}
-                      className="w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tn-mint"
+                    <Tilt3DCard
+                      glowColor={`${item.accentHex}2a`}
+                      maxTilt={6}
+                      className={`group border bg-obsidian-900 overflow-hidden hover:border-white/35 transition-colors ${
+                        item.featured
+                          ? "border-tn-cream/45 shadow-[0_0_32px_-12px_rgba(74,201,172,0.38)]"
+                          : "border-white/10"
+                      }`}
                     >
-                      <Tilt3DCard
-                        glowColor={`${item.accentHex}2a`}
-                        maxTilt={6}
-                        className={`group border bg-obsidian-900 overflow-hidden hover:border-white/35 transition-colors ${
-                          item.featured
-                            ? "border-tn-cream/45 shadow-[0_0_32px_-12px_rgba(74,201,172,0.38)]"
-                            : "border-white/10"
-                        }`}
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setSelectedItem(item)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setSelectedItem(item);
+                          }
+                        }}
+                        className="w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tn-mint"
                       >
                         {/* Atmospheric Visual / Highlight Photo Header */}
                         <div
@@ -286,15 +300,28 @@ export function PortofolioSection() {
                           <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
                             {item.summary}
                           </p>
-                          <div className="pt-2 flex items-center justify-between text-[11px] text-zinc-300">
+                          <div className="pt-2 flex items-center justify-between gap-2 text-[11px] text-zinc-300">
                             <span>Durasi: {item.duration}</span>
-                            <span className="inline-flex items-center gap-1 text-tn-blue group-hover:translate-x-0.5 transition-transform">
-                              Detail <ExternalLink className="h-3 w-3" />
-                            </span>
+                            <div className="flex items-center gap-3">
+                              {item.liveUrl && (
+                                <a
+                                  href={item.liveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={(e) => e.stopPropagation()}
+                                  className="inline-flex items-center gap-1 text-tn-mint hover:underline font-medium"
+                                >
+                                  Buka Web <Globe className="h-3 w-3" />
+                                </a>
+                              )}
+                              <span className="inline-flex items-center gap-1 text-tn-blue group-hover:translate-x-0.5 transition-transform">
+                                Detail <ExternalLink className="h-3 w-3" />
+                              </span>
+                            </div>
                           </div>
                         </div>
-                      </Tilt3DCard>
-                    </button>
+                      </div>
+                    </Tilt3DCard>
                   </article>
                 );
               })}
@@ -306,6 +333,7 @@ export function PortofolioSection() {
       {/* Portfolio Detail Modal */}
       {selectedItem && (
         <div
+          data-lenis-prevent
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
           onClick={() => setSelectedItem(null)}
           role="dialog"
@@ -314,7 +342,8 @@ export function PortofolioSection() {
         >
           <div
             ref={modalRef}
-            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto border border-white/20 bg-obsidian-900 p-6 sm:p-8 shadow-2xl"
+            data-lenis-prevent
+            className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto overscroll-contain border border-white/20 bg-obsidian-900 p-6 sm:p-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -406,6 +435,17 @@ export function PortofolioSection() {
               >
                 Tutup
               </button>
+              {selectedItem.liveUrl && (
+                <a
+                  href={selectedItem.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-editorial"
+                >
+                  <Globe className="h-4 w-4 text-tn-blue" />
+                  Buka Website
+                </a>
+              )}
               <a
                 href={getConsultWhatsAppUrl(
                   `Project serupa "${selectedItem.title}"`

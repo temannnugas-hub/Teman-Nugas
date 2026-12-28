@@ -326,6 +326,31 @@ export const HOW_IT_WORKS_STEPS: HowItWorksStep[] = [
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
+    id: "pf-ruang-jalan-kita",
+    title: "Ruang Jalan Kita — Edukasi, Direktori & Pelaporan Trotoar",
+    category: "coding-programming-website",
+    categoryLabel: "Coding & Website",
+    clientType: "Civic-Tech & Legal-Tech • Proyek UAS Fakultas Hukum",
+    year: "2026",
+    summary:
+      "Platform web edukasi hukum hak pejalan kaki (UU LLAJ & PP Jalan), direktori kontak resmi Satpol PP dan Dinas Perhubungan lintas daerah, checklist pra-lapor interaktif, serta sistem pelaporan pelanggaran trotoar berbasis tiket publik (RJK-xxx) dengan autentikasi multi-role.",
+    deliverables: [
+      "Portal Edukasi Hukum & Checklist Pra-Lapor (5 Kriteria)",
+      "Direktori Interaktif Satpol PP & Dishub + Integrasi WhatsApp",
+      "Sistem Pelaporan Tiket Publik & Dashboard Multi-Role (Warga/Admin)",
+    ],
+    stackOrTools: ["HTML / CSS", "Tailwind CSS", "Supabase", "Vercel"],
+    duration: "4 Hari",
+    accentHex: "#5CA6E6",
+    visualPattern: "code",
+    metrics: "Live Production • Vercel + Supabase",
+    image: "/images/portfolio/ruang-jalan-kita-highlight.png",
+    imageAlt:
+      "Highlight tampilan website Ruang Jalan Kita — Edukasi, Direktori Satpol PP & Dishub, dan Pelaporan Trotoar",
+    featured: true,
+    liveUrl: "https://ruang-jalan-kita.vercel.app/",
+  },
+  {
     id: "pf-psak16",
     title: "Proposal Skripsi S1 Akuntansi — Analisis PSAK No. 16",
     category: "academic-document-service",
@@ -353,127 +378,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     imageAlt:
       "Highlight foto proposal skripsi analisis penerapan PSAK No. 16 tentang aset tetap dalam penyusunan laporan keuangan pada PT. Kamang Jaya Express Pekanbaru",
     featured: true,
-  },
-  {
-    id: "pf-1",
-    title: "Klinik Aura — Web Booking & Admin",
-    category: "coding-programming-website",
-    categoryLabel: "Coding & Website",
-    clientType: "UMKM Kesehatan",
-    year: "2026",
-    summary:
-      "Platform reservasi jadwal dokter dengan integrasi WhatsApp otomatis, animasi scroll Lenis, dan dashboard antrean berbasis Supabase.",
-    deliverables: [
-      "Landing Page Responsif",
-      "Dashboard Antrean Live",
-      "Deploy Vercel Custom Domain",
-    ],
-    stackOrTools: ["Next.js", "Tailwind CSS", "GSAP", "Supabase"],
-    duration: "5 Hari",
-    accentHex: "#5CA6E6",
-    visualPattern: "code",
-    metrics: "98 Lighthouse Score",
-  },
-  {
-    id: "pf-2",
-    title: "Aftermovie TechFest Kampus 2026",
-    category: "video-photo-editing",
-    categoryLabel: "Video & Photo Editing",
-    clientType: "BEM Fakultas Teknik",
-    year: "2026",
-    summary:
-      "Video aftermovie sinematik durasi 2 menit dengan speed ramp, sound design punchy, serta color grading mood neon-gelap.",
-    deliverables: [
-      "Master Video 4K 16:9",
-      "Teaser Reels 9:16",
-      "Color LUT Konsisten",
-    ],
-    stackOrTools: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
-    duration: "3 Hari",
-    accentHex: "#C984CE",
-    visualPattern: "media",
-    metrics: "42K+ Views Organik",
-  },
-  {
-    id: "pf-3",
-    title: "Skripsi Teknik Informatika — Full Format & Turnitin",
-    category: "academic-document-service",
-    categoryLabel: "Academic Document",
-    clientType: "Mahasiswa S1",
-    year: "2026",
-    summary:
-      "Perapihan tata letak 118 halaman sesuai panduan kampus, sinkronisasi 54 sitasi Zotero IEEE, dan penurunan similarity dari 34% menjadi 9%.",
-    deliverables: [
-      "DOCX & PDF Siap Cetak",
-      "Laporan Turnitin No-Repo",
-      "Deck PPT Sidang 18 Slide",
-    ],
-    stackOrTools: ["MS Word", "Zotero", "Turnitin", "PowerPoint"],
-    duration: "2 Hari",
-    accentHex: "#4AC9AC",
-    visualPattern: "academic",
-    metrics: "Similarity 9% • Acc 1x Bimbingan",
-  },
-  {
-    id: "pf-4",
-    title: "Sistem Inventaris Gudang & Barcode Scanner",
-    category: "coding-programming-website",
-    categoryLabel: "Coding & Website",
-    clientType: "Tugas Akhir D3/S1",
-    year: "2026",
-    summary:
-      "Aplikasi manajemen stok barang masuk/keluar, export laporan PDF/Excel, serta dokumentasi alur kode lengkap untuk sidang.",
-    deliverables: [
-      "Fullstack Source Code",
-      "Skema Database Relasional",
-      "Video Penjelasan Alur Kode",
-    ],
-    stackOrTools: ["Laravel / Next.js", "MySQL / Supabase", "Tailwind CSS"],
-    duration: "6 Hari",
-    accentHex: "#5CA6E6",
-    visualPattern: "code",
-    metrics: "100% Lolos Demo Sidang",
-  },
-  {
-    id: "pf-5",
-    title: "Reels Campaign & Product Retouching Brand Streetwear",
-    category: "video-photo-editing",
-    categoryLabel: "Video & Photo Editing",
-    clientType: "Brand Lokal Fashion",
-    year: "2026",
-    summary:
-      "Paket 6 video Reels dinamis + 12 foto lookbook hasil retouching tone editorial gelap untuk peluncuran koleksi musim baru.",
-    deliverables: [
-      "6 Video Reels 1080p 60fps",
-      "12 Foto Lookbook High-Res",
-      "3 Desain Carousel IG",
-    ],
-    stackOrTools: ["Lightroom", "Photoshop", "CapCut Pro", "After Effects"],
-    duration: "4 Hari",
-    accentHex: "#C984CE",
-    visualPattern: "media",
-    metrics: "CTR Iklan Naik 2.4x",
-  },
-  {
-    id: "pf-6",
-    title: "Jurnal Pengabdian & Olah Data Statistik SPSS",
-    category: "academic-document-service",
-    categoryLabel: "Academic Document",
-    clientType: "Peneliti & Mahasiswa",
-    year: "2026",
-    summary:
-      "Pengolahan data kuesioner 140 responden menggunakan uji validitas, reliabilitas, regresi linear berganda, serta interpretasi naratif siap publish.",
-    deliverables: [
-      "Output SPSS Lengkap",
-      "Naskah Pembahasan Bab 4",
-      "Template Jurnal Sinta 3",
-    ],
-    stackOrTools: ["SPSS", "Excel", "MS Word", "Mendeley"],
-    duration: "36 Jam",
-    accentHex: "#4AC9AC",
-    visualPattern: "academic",
-    metrics: "Accepted Jurnal Nasional",
-  },
+  }
 ];
 
 export const TESTIMONIAL_ITEMS: TestimonialItem[] = [
