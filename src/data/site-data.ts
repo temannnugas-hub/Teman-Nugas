@@ -378,7 +378,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     imageAlt:
       "Highlight foto proposal skripsi analisis penerapan PSAK No. 16 tentang aset tetap dalam penyusunan laporan keuangan pada PT. Kamang Jaya Express Pekanbaru",
     featured: true,
-  }
+  },
 ];
 
 export const TESTIMONIAL_ITEMS: TestimonialItem[] = [

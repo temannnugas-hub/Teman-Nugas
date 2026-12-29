@@ -29,7 +29,18 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
+const siteUrl = (() => {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (!raw) return "https://temannugas.vercel.app";
+  try {
+    return new URL(raw).toString();
+  } catch {
+    return "https://temannugas.vercel.app";
+  }
+})();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "TEMANNUGAS — Your Digital & Academic Partner",
   description:
     "Jasa profesional Coding & Programming Website, Video & Photo Editing, serta Academic Document Service. Komunikasi cepat & pembayaran langsung via WhatsApp dengan tracking Customer Dashboard.",
@@ -41,6 +52,21 @@ export const metadata: Metadata = {
     "Academic Document Service",
     "Cek Turnitin & Formatting Skripsi",
   ],
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "/",
+    siteName: "TEMANNUGAS",
+    title: "TEMANNUGAS — Your Digital & Academic Partner",
+    description:
+      "Jasa profesional Coding & Programming Website, Video & Photo Editing, serta Academic Document Service. Komunikasi cepat & pembayaran langsung via WhatsApp dengan tracking Customer Dashboard.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TEMANNUGAS — Your Digital & Academic Partner",
+    description:
+      "Jasa profesional Coding & Programming Website, Video & Photo Editing, serta Academic Document Service.",
+  },
 };
 
 export default function RootLayout({
