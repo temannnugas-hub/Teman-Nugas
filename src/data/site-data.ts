@@ -7,7 +7,6 @@ import {
   PriceListRow,
   PricingPackage,
   ServiceCategory,
-  TestimonialItem,
 } from "@/types";
 
 export const SERVICE_CATEGORIES: ServiceCategory[] = [
@@ -378,75 +377,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     imageAlt:
       "Highlight foto proposal skripsi analisis penerapan PSAK No. 16 tentang aset tetap dalam penyusunan laporan keuangan pada PT. Kamang Jaya Express Pekanbaru",
     featured: true,
-  },
-];
-
-export const TESTIMONIAL_ITEMS: TestimonialItem[] = [
-  {
-    id: "t-1",
-    name: "Fajar Nugroho",
-    role: "Mahasiswa Teknik Informatika",
-    category: "Coding & Website",
-    rating: 5,
-    quote:
-      "Web Next.js + Supabase buat project akhir beneran clean kodenya. Adminnya juga sabar banget jelasin alur auth sama API lewat WA sebelum saya maju demo.",
-    projectTitle: "Web Monitoring IoT Kampus",
-    accentHex: "#5CA6E6",
-  },
-  {
-    id: "t-2",
-    name: "Clarissa Wijaya",
-    role: "Content Creator & Owner Studio",
-    category: "Video & Photo Editing",
-    rating: 5,
-    quote:
-      "Color grading dan pacing editing-nya berkelas banget! Beneran sesuai referensi dark aesthetic yang aku kasih. Revisi minor langsung beres malam itu juga.",
-    projectTitle: "Reels Campaign & Lookbook Retouch",
-    accentHex: "#C984CE",
-  },
-  {
-    id: "t-3",
-    name: "Bagus Ramadhan",
-    role: "Mahasiswa Manajemen Semester Akhir",
-    category: "Academic Document",
-    rating: 5,
-    quote:
-      "Skripsi saya tadinya berantakan daftar isi sama Turnitin-nya masih 31%. Dibantu Teman Nugas dalam 2 hari langsung turun jadi 10% dan layout-nya rapi banget!",
-    projectTitle: "Formatting Skripsi & Parafrase Turnitin",
-    accentHex: "#4AC9AC",
-  },
-  {
-    id: "t-4",
-    name: "Siti Rahmawati",
-    role: "Founder UMKM Kuliner",
-    category: "Coding & Website",
-    rating: 5,
-    quote:
-      "Enaknya di sini komunikasi sama bayar langsung via WhatsApp, gak ribet, plus bisa pantau progres website di dashboard pakai kode order. Worth every penny!",
-    projectTitle: "Landing Page Menu & Order WA",
-    accentHex: "#E8E2A6",
-  },
-  {
-    id: "t-5",
-    name: "Kevin Alamsyah",
-    role: "Panitia Event Nasional",
-    category: "Video & Photo Editing",
-    rating: 5,
-    quote:
-      "Deadline mepet H-1 acara pembukaan butuh bumper motion graphic dan teaser, Teman Nugas gercep banget! Hasil 4K-nya tajam dan sound design-nya dapet.",
-    projectTitle: "Motion Bumper & Teaser Event",
-    accentHex: "#C984CE",
-  },
-  {
-    id: "t-6",
-    name: "Ayu Lestari",
-    role: "Mahasiswi Kesehatan Masyarakat",
-    category: "Academic Document",
-    rating: 5,
-    quote:
-      "PPT sidang dan olah data SPSS-nya menyelamatkan waktu banget. Slide presentasinya elegan dan gampang dibaca penguji.",
-    projectTitle: "Olah Data SPSS & PPT Sidang",
-    accentHex: "#4AC9AC",
   },
 ];
 

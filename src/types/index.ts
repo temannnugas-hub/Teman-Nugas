@@ -73,17 +73,6 @@ export interface PortfolioItem {
   liveUrl?: string;
 }
 
-export interface TestimonialItem {
-  id: string;
-  name: string;
-  role: string;
-  category: string;
-  rating: number;
-  quote: string;
-  projectTitle: string;
-  accentHex: string;
-}
-
 export interface PricingPackage {
   id: string;
   category: ServiceCategorySlug;

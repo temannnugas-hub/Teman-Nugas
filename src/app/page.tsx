@@ -4,7 +4,6 @@ import { OurServiceSection } from "@/components/sections/OurServiceSection";
 import { FiturServiceSection } from "@/components/sections/FiturServiceSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { PortofolioSection } from "@/components/sections/PortofolioSection";
-import { TestimoniSection } from "@/components/sections/TestimoniSection";
 import { CategoryPreviewSection } from "@/components/sections/CategoryPreviewSection";
 import { PricingSection } from "@/components/sections/PricingSection";
 import { FaqContactSection } from "@/components/sections/FaqContactSection";
@@ -26,9 +25,6 @@ export default function HomePage() {
 
       {/* 5. Portofolio */}
       <PortofolioSection />
-
-      {/* 6. Testimoni */}
-      <TestimoniSection />
 
       {/* 8. Detail Kategori Overview */}
       <CategoryPreviewSection />
