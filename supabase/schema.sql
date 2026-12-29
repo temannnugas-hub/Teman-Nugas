@@ -69,6 +69,10 @@ CREATE POLICY "Allow read order_updates"
   FOR SELECT
   USING (true);
 
+-- Grant SELECT untuk Data API (anon & authenticated)
+GRANT SELECT ON public.orders TO anon, authenticated;
+GRANT SELECT ON public.order_updates TO anon, authenticated;
+
 -- ============================================================================
 -- SEED DATA CONTOH (Untuk uji coba langsung Customer Dashboard)
 -- ============================================================================
